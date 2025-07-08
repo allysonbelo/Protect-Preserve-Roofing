@@ -22,9 +22,6 @@ if (!function_exists('abc_styles')) :
         // Estilos principais
         wp_enqueue_style('abc-style', get_stylesheet_uri(), array(), wp_get_theme()->get('Version'));
         wp_enqueue_style("abc-styles", get_stylesheet_directory_uri() . '/assets/css/abc-styles.css', array(), wp_get_theme()->get('Version'));
-
-        // Fontes customizadas (fonts.css)
-        wp_enqueue_style('abc-fonts', get_stylesheet_directory_uri() . '/assets/fonts/fonts.css', array(), null);
     }
 endif;
 add_action('wp_enqueue_scripts', 'abc_styles');
@@ -66,7 +63,7 @@ Font Preload (melhora LCP)
 
 add_action('wp_head', function () {
     echo '
-        <link rel="preload" href="' . get_template_directory_uri() . '/assets/fonts/open-sans/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="preload" href="' . get_template_directory_uri() . '/assets/fonts/montserrat/normal/Montserrat-Normal-Latin.woff2" as="font" type="font/woff2" crossorigin="anonymous">
     ';
 });
 
