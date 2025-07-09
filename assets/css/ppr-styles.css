@@ -1,0 +1,107 @@
+.ppr-header {
+  position: fixed !important;
+  z-index: 9;
+  width: 100%;
+}
+
+.wp-block-social-links {
+  & li {
+    padding: 1px !important;
+    border-radius: 7px;
+  }
+}
+
+/* header transition */
+
+.ppr-header {
+  background-color: transparent;
+  transition: background-color 0.5s ease-in-out;
+}
+
+.ppr-header.scrolled {
+  background-color: #00000054;
+  transition: background-color 0.5s ease-in-out;
+}
+
+/* Header menu open mobile */
+
+.has-modal-open.is-menu-open {
+  padding: 20px;
+}
+
+.ppr-header-menu
+  .menu-item-object-custom.wp-block-navigation-submenu.submenu-open
+  > ul {
+  display: grid !important;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.ppr-header-menu .wp-block-search__label {
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* Estilos para dispositivos móveis (por exemplo, telas com largura máxima de 768px) */
+@media screen and (max-width: 590px) {
+  /* Oculta todos os submenus por padrão em mobile */
+  .wp-block-navigation-submenu > .wp-block-navigation__submenu-container {
+    display: none;
+  }
+
+  /* Adiciona a seta ::after aos itens de menu que têm submenu */
+  .wp-block-navigation-item.has-child
+    > .wp-block-navigation-item__content::after {
+    content: "\25BC"; /* Caractere de seta para baixo. Você pode usar um ícone SVG ou de fonte aqui */
+    font-size: 0.6em; /* Tamanho da seta */
+    margin-left: 5px;
+    vertical-align: middle;
+    transition: transform 0.3s ease; /* Transição para rotação da seta */
+  }
+
+  /* Estilo para a seta quando o submenu está aberto */
+  .wp-block-navigation-item.has-child.submenu-open
+    > .wp-block-navigation-item__content::after {
+    transform: rotate(
+      180deg
+    ); /* Gira a seta para cima quando o submenu está aberto */
+  }
+
+  /* Garante que o menu principal seja exibido como um bloco em mobile para melhor layout */
+  .wp-block-navigation__container {
+    flex-direction: column; /* Alinha os itens verticalmente */
+    width: 100%;
+  }
+
+  /* Garante que os itens do menu principal ocupem a largura total */
+  .wp-block-navigation__container > .wp-block-navigation-item {
+    width: 100%;
+  }
+
+  /* Ajuste para que os links dentro dos itens de navegação se expandam e a seta fique visível */
+  .wp-block-navigation-item__content {
+    display: flex;
+    justify-content: space-between; /* Empurra a seta para a direita */
+    align-items: center;
+    width: 100%;
+    padding-right: 15px; /* Espaçamento para a seta */
+  }
+}
+
+@media screen and (min-width: 599px) {
+  .search-buttoon-on-mobile {
+    display: none !important;
+  }
+
+  .wp-block-navigation-item .social-media-mobile {
+    display: none !important;
+  }
+}
+
+.search-buttoon-on-mobile {
+  display: block;
+}
+
+.wp-block-navigation-item .social-media-mobile {
+  display: block;
+}

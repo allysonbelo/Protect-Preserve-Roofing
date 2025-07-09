@@ -21,7 +21,7 @@ if (!function_exists('abc_styles')) :
     {
         // Estilos principais
         wp_enqueue_style('abc-style', get_stylesheet_uri(), array(), wp_get_theme()->get('Version'));
-        wp_enqueue_style("abc-styles", get_stylesheet_directory_uri() . '/assets/css/abc-styles.css', array(), wp_get_theme()->get('Version'));
+        wp_enqueue_style("ppr-styles", get_stylesheet_directory_uri() . '/assets/css/ppr-styles.css', array(), wp_get_theme()->get('Version'));
     }
 endif;
 add_action('wp_enqueue_scripts', 'abc_styles');
@@ -43,19 +43,25 @@ add_action('enqueue_block_editor_assets', 'abc_block_styles');
 Enqueue Scripts
 --------------------------------------------------------*/
 
-if (!function_exists('abc_scripts')) :
-    function abc_scripts()
+// Verifica se a função 'ppr_scripts' já existe para evitar redeclarações
+if (!function_exists('ppr_scripts')) :
+    /**
+     * Enfileira os scripts e estilos personalizados do tema.
+     */
+    function ppr_scripts()
     {
-        // wp_enqueue_script(
-        //     'progress-bar',
-        //     get_template_directory_uri() . '/assets/js/progress-bar.js',
-        //     array(),
-        //     wp_get_theme()->get('Version'),
-        //     true
-        // );
+        wp_enqueue_script(
+            'header-js',
+            get_template_directory_uri() . '/assets/js/header.js',
+            array(),
+            wp_get_theme()->get('Version'),
+            true // This 'true' means it loads in the footer, right before </body>
+        );
     }
 endif;
-add_action('wp_enqueue_scripts', 'abc_scripts');
+
+// Adiciona a função 'ppr_scripts' ao hook 'wp_enqueue_scripts'
+add_action('wp_enqueue_scripts', 'ppr_scripts');
 
 /*--------------------------------------------------------
 Font Preload (melhora LCP)
@@ -68,12 +74,13 @@ add_action('wp_head', function () {
 });
 
 // Adiciona funcionalidade de escolher se um bloco deve ser mostrado no desktop ou mobile
-function meutema_enqueue_block_visibility_assets() {
+function meutema_enqueue_block_visibility_assets()
+{
     // Editor (backend)
     wp_enqueue_script(
         'meutema-block-visibility',
         get_template_directory_uri() . '/block-visibility/block-visibility.js',
-        [ 'wp-blocks', 'wp-edit-post', 'wp-element', 'wp-components', 'wp-data', 'wp-hooks' ],
+        ['wp-blocks', 'wp-edit-post', 'wp-element', 'wp-components', 'wp-data', 'wp-hooks'],
         null,
         true
     );
@@ -84,6 +91,6 @@ function meutema_enqueue_block_visibility_assets() {
         get_template_directory_uri() . '/block-visibility/style.css'
     );
 }
-add_action( 'enqueue_block_editor_assets', 'meutema_enqueue_block_visibility_assets' );
-add_action( 'wp_enqueue_scripts', 'meutema_enqueue_block_visibility_assets' );
-add_action( 'enqueue_block_assets', 'meutema_enqueue_block_visibility_assets' );
+add_action('enqueue_block_editor_assets', 'meutema_enqueue_block_visibility_assets');
+add_action('wp_enqueue_scripts', 'meutema_enqueue_block_visibility_assets');
+add_action('enqueue_block_assets', 'meutema_enqueue_block_visibility_assets');
