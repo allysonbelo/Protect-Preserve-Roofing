@@ -6,7 +6,7 @@
   display: none;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 780px) {
   .only-desktop {
     display: none !important;
   }
@@ -18,30 +18,4 @@
 
 .hide-all {
   display: none !important;
-}
-
-.ppr-header {
-  position: fixed !important;
-  z-index: 9;
-  width: 100%;
-}
-
-.wp-block-social-links {
-  & li {
-    color: #ffffff !important;
-    padding: 1px !important;
-    border-radius: 7px;
-  }
-}
-
-/* header transition */
-
-.ppr-header{
-  background-color: transparent;
-  transition: background-color .5s ease-in-out;
-}
-
-.ppr-header.scrolled{
-  background-color: rebeccapurple;
-  transition: background-color .5s ease-in-out;
 }

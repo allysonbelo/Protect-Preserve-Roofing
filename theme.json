@@ -27,7 +27,7 @@
                     "name": "Text Color"
                 },
                 {
-                    "slug": "abc-white",
+                    "slug": "ppr-white",
                     "color": "#FFFFFF",
                     "name": "White"
                 }
@@ -245,11 +245,11 @@
                     "textDecoration": "none"
                 },
                 "color": {
-                    "text": "var(--wp--preset--color--abc-blue)"
+                    "text": "var(--wp--preset--color--ppr-text)"
                 },
                 ":hover": {
                     "color": {
-                        "text": "var(--wp--preset--color--abc-orange) !important"
+                        "text": "var(--wp--preset--color--ppr-primary) !important"
                     }
                 }
             }
@@ -265,7 +265,7 @@
             "core/button": {
                 "color": {
                     "background": "var(--wp--preset--color--abc-blue)",
-                    "text": "var(--wp--preset--color--abc-white)"
+                    "text": "var(--wp--preset--color--ppr-white)"
                 },
                 "border": {
                     "color": "var(--wp--preset--color--abc-blue)",

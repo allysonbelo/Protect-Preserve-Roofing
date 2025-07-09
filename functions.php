@@ -21,7 +21,7 @@ if (!function_exists('abc_styles')) :
     {
         // Estilos principais
         wp_enqueue_style('abc-style', get_stylesheet_uri(), array(), wp_get_theme()->get('Version'));
-        wp_enqueue_style("abc-styles", get_stylesheet_directory_uri() . '/assets/css/abc-styles.css', array(), wp_get_theme()->get('Version'));
+        wp_enqueue_style("ppr-styles", get_stylesheet_directory_uri() . '/assets/css/ppr-styles.css', array(), wp_get_theme()->get('Version'));
     }
 endif;
 add_action('wp_enqueue_scripts', 'abc_styles');
