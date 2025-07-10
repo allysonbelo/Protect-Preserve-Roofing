@@ -86,6 +86,9 @@
     width: 100%;
     padding-right: 15px; /* Espaçamento para a seta */
   }
+  .ppr-align-in-the-center {
+    justify-content: center;
+  }
 }
 
 @media screen and (min-width: 599px) {
