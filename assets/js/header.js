@@ -55,3 +55,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+window.addEventListener('load', function () {
+  const video = document.querySelector('.wp-block-cover__video-background');
+  if (video) {
+    video.pause(); // Garante que o vídeo não comece automaticamente
+
+    // Espera 2 segundos (2000ms) para começar a reprodução
+    setTimeout(() => {
+      video.play().catch((err) => {
+        console.warn('Erro ao tentar tocar o vídeo:', err);
+      });
+    }, 2000);
+  }
+});
