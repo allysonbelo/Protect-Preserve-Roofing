@@ -1,5 +1,7 @@
 <?php
 
+require_once get_template_directory() . '/inc/email-handler.php';
+
 if (!function_exists('abc_theme_support')) {
     function abc_theme_support()
     {
@@ -22,6 +24,7 @@ if (!function_exists('abc_styles')) :
         // Estilos principais
         wp_enqueue_style('abc-style', get_stylesheet_uri(), array(), wp_get_theme()->get('Version'));
         wp_enqueue_style("ppr-styles", get_stylesheet_directory_uri() . '/assets/css/ppr-styles.css', array(), wp_get_theme()->get('Version'));
+        wp_enqueue_style("ppr-calc-style", get_stylesheet_directory_uri() . '/assets/css/calculator-form.css', array(), wp_get_theme()->get('Version'));
     }
 endif;
 add_action('wp_enqueue_scripts', 'abc_styles');
@@ -51,8 +54,24 @@ if (!function_exists('ppr_scripts')) :
     function ppr_scripts()
     {
         wp_enqueue_script(
-            'header-js',
+            'header-js', // Handle do script
             get_template_directory_uri() . '/assets/js/header.js',
+            array(),
+            wp_get_theme()->get('Version'),
+            true // This 'true' means it loads in the footer, right before </body>
+        );
+
+        // --- ADIÇÃO CRÍTICA: Localiza ajaxurl para o script 'header-js' ---
+        wp_localize_script(
+            'header-js', // O handle do script ao qual você está anexando 'ajaxurl'
+            'ajaxurl',   // O nome da variável JavaScript que será criada
+            admin_url('admin-ajax.php') // O valor da variável (a URL do AJAX do WordPress)
+        );
+        // ------------------------------------------------------------------
+
+        wp_enqueue_script(
+            'calc-form-js', // Handle do script
+            get_template_directory_uri() . '/assets/js/calculator-form.js',
             array(),
             wp_get_theme()->get('Version'),
             true // This 'true' means it loads in the footer, right before </body>
