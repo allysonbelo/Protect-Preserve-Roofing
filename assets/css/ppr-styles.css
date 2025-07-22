@@ -19,7 +19,7 @@
 }
 
 .ppr-header.scrolled {
-  background-color: #00000054;
+  background-color: #0000009f;
   transition: background-color 0.5s ease-in-out;
 }
 
@@ -29,9 +29,7 @@
   padding: 20px;
 }
 
-.ppr-header-menu
-  .menu-item-object-custom.wp-block-navigation-submenu.submenu-open
-  > ul {
+.ppr-header-menu .menu-item-object-custom.wp-block-navigation-submenu.submenu-open>ul {
   display: grid !important;
   gap: 10px;
   margin-top: 10px;
@@ -44,50 +42,327 @@
 
 /* Estilos para dispositivos móveis (por exemplo, telas com largura máxima de 768px) */
 @media screen and (max-width: 590px) {
+
   /* Oculta todos os submenus por padrão em mobile */
-  .wp-block-navigation-submenu > .wp-block-navigation__submenu-container {
+  .wp-block-navigation-submenu>.wp-block-navigation__submenu-container {
     display: none;
   }
 
   /* Adiciona a seta ::after aos itens de menu que têm submenu */
-  .wp-block-navigation-item.has-child
-    > .wp-block-navigation-item__content::after {
-    content: "\25BC"; /* Caractere de seta para baixo. Você pode usar um ícone SVG ou de fonte aqui */
-    font-size: 0.6em; /* Tamanho da seta */
+  .wp-block-navigation-item.has-child>.wp-block-navigation-item__content::after {
+    content: "\25BC";
+    /* Caractere de seta para baixo. Você pode usar um ícone SVG ou de fonte aqui */
+    font-size: 0.6em;
+    /* Tamanho da seta */
     margin-left: 5px;
     vertical-align: middle;
-    transition: transform 0.3s ease; /* Transição para rotação da seta */
+    transition: transform 0.3s ease;
+    /* Transição para rotação da seta */
   }
 
   /* Estilo para a seta quando o submenu está aberto */
-  .wp-block-navigation-item.has-child.submenu-open
-    > .wp-block-navigation-item__content::after {
-    transform: rotate(
-      180deg
-    ); /* Gira a seta para cima quando o submenu está aberto */
+  .wp-block-navigation-item.has-child.submenu-open>.wp-block-navigation-item__content::after {
+    transform: rotate(180deg);
+    /* Gira a seta para cima quando o submenu está aberto */
   }
 
   /* Garante que o menu principal seja exibido como um bloco em mobile para melhor layout */
   .wp-block-navigation__container {
-    flex-direction: column; /* Alinha os itens verticalmente */
+    flex-direction: column;
+    /* Alinha os itens verticalmente */
     width: 100%;
   }
 
   /* Garante que os itens do menu principal ocupem a largura total */
-  .wp-block-navigation__container > .wp-block-navigation-item {
+  .wp-block-navigation__container>.wp-block-navigation-item {
     width: 100%;
   }
 
   /* Ajuste para que os links dentro dos itens de navegação se expandam e a seta fique visível */
   .wp-block-navigation-item__content {
     display: flex;
-    justify-content: space-between; /* Empurra a seta para a direita */
+    justify-content: space-between;
+    /* Empurra a seta para a direita */
     align-items: center;
     width: 100%;
-    padding-right: 15px; /* Espaçamento para a seta */
+    padding-right: 15px;
+    /* Espaçamento para a seta */
   }
+
   .ppr-align-in-the-center {
     justify-content: center;
+  }
+
+  .ppr-cover-group-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .ppr-home-banner-content {
+    position: relative;
+    top: -80px;
+  }
+
+  .ppr-home-banner-cards-grid {
+    gap: 0px;
+    padding: 0px !important;
+  }
+
+  .ppr-home-banner-cards {
+    position: absolute;
+    bottom: 0px;
+    width: 100%;
+  }
+
+  .ppr-home-banner-card {
+    border-radius: 30px 30px 0px 0px !important;
+    border: none;
+    height: 120px;
+
+    & img {
+      width: 30px !important;
+    }
+
+    & .wp-block-cover {
+      min-height: 100px;
+    }
+
+    & p {
+      font-size: clamp(12px, 3.2vw, 14px) !important;
+    }
+  }
+
+  .ppr-our-services-img {
+    & img {
+      display: none;
+      background-color: var(--wp--preset--color--ppr-white) !important;
+    }
+
+    & p br {
+      display: none;
+    }
+  }
+
+  .ppr-services-grid {
+    display: flex !important;
+    flex-direction: column;
+  }
+
+  .ppr-cover-image img,
+  .ppr-cover-image span {
+    display: none;
+  }
+
+  .ppr-container-reviews {
+    background-color: transparent !important;
+    min-height: 427px !important;
+  }
+
+  .ppr-container-reviews-cover {
+    background: none !important;
+    z-index: 2 !important;
+  }
+
+  .ppr-cover-image {
+    margin-left: 0px !important;
+  }
+
+  .ppr-reviews-title {
+    color: var(--wp--preset--color--ppr-secondary) !important;
+    text-align: center;
+    padding: 0px !important;
+  }
+
+  .ppr-container-cards {
+    position: absolute;
+    left: 50%;
+    right: auto !important;
+    transform: translate(-50%, 0px);
+    max-width: 400px;
+    display: flex !important;
+    overflow: hidden;
+    padding-left: 65px !important;
+  }
+
+  .ppr-review-section {
+    border-radius: 0px 0px 50px 50px;
+    padding-top: 0px !important;
+  }
+
+  .ppr-faq-title {
+    color: var(--wp--preset--color--ppr-white) !important;
+  }
+
+  .ppr-faq-cover {
+    min-height: 815px !important;
+
+    & img {
+      object-position: 94% 99% !important;
+    }
+  }
+
+  .ppr-cover-image-faq {
+    max-width: 200px !important;
+  }
+
+  .ppr-title-wrapper {
+    row-gap: 100px;
+    align-items: center !important;
+  }
+
+}
+
+@media screen and (max-width: 590px) {
+  .ppr-build-price-banner-cover {
+    display: block !important;
+  }
+
+  .ppr-build-price-banner-cover-title {
+    padding: 0px !important;
+    position: relative !important;
+  }
+}
+
+@media (min-width: 780px) {
+  .ppr-build-price-banner-cover-title {
+    position: absolute;
+    bottom: -300px;
+  }
+}
+
+.ppr-title-wrapper {
+  align-items: flex-start;
+}
+
+.ppr-container-reviews-cover {
+  z-index: 2 !important;
+}
+
+.ppr-faq-image {
+  position: relative;
+}
+
+.ppr-home-banner-card {
+  transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+
+  &:hover {
+    background-color: var(--wp--preset--color--ppr-secondary) !important;
+    transform: scale(1.1);
+  }
+}
+
+.wp-block-button a {
+  transition: background-color 0.3s ease;
+}
+
+.wp-block-button:hover a {
+  transition: background-color 0.3s ease;
+  background-color: var(--wp--preset--color--ppr-secondary) !important;
+}
+
+.ppr-group-ellipse {
+  overflow: hidden;
+}
+
+.ppr-group-ellipse::before {
+  content: "teste";
+  background-color: #00b9cf;
+  width: 100%;
+  display: block;
+  height: 330px;
+  position: absolute;
+  left: 50%;
+  top: -110px;
+  transform: translate(-50%, 0px);
+  clip-path: ellipse(95% 50% at 50% 40%);
+}
+
+.ppr-cover-image {
+  margin-left: -80px;
+}
+
+.ppr-container-reviews {
+  overflow: hidden;
+}
+
+.ppr-container-cards {
+  position: absolute;
+  right: -380px;
+  display: flex !important;
+  overflow: hidden;
+}
+
+.ppr-container-cards-card {
+  min-width: 300px;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  opacity: 1;
+}
+
+.ppr-container-cards-card.fade-out {
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+.ppr-container-cards-card.fade-in {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+.ppr-directions-btns {
+  position: absolute;
+  top: 50%;
+  transform: translate(0px, -50%);
+}
+
+.ppr-prev-btn,
+.ppr-next-btn {
+  position: absolute;
+  border: 0px;
+
+  &:hover a {
+    background-color: transparent !important;
+  }
+}
+
+
+.ppr-prev-btn {
+  left: -81px;
+
+  &::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    top: 42%;
+    left: 20px;
+    transform: translate(0px, -50%) rotate(316deg);
+    border-top: 2px solid var(--wp--preset--color--ppr-text);
+    border-left: 2px solid var(--wp--preset--color--ppr-text);
+    padding: 3px;
+    cursor: pointer;
+  }
+
+}
+
+.ppr-next-btn {
+  right: -340px;
+
+  &::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    top: 42%;
+    right: 30px;
+    transform: translate(20px, -50%) rotate(134deg);
+    border-top: 2px solid var(--wp--preset--color--ppr-text);
+    border-left: 2px solid var(--wp--preset--color--ppr-text);
+    padding: 3px;
+    cursor: pointer;
   }
 }
 
@@ -98,6 +373,10 @@
 
   .wp-block-navigation-item .social-media-mobile {
     display: none !important;
+  }
+
+  .ppr-group-ellipse::before {
+    clip-path: ellipse(55% 50% at 50% 40%);
   }
 }
 
