@@ -25,6 +25,7 @@ if (!function_exists('abc_styles')) :
         wp_enqueue_style('abc-style', get_stylesheet_uri(), array(), wp_get_theme()->get('Version'));
         wp_enqueue_style("ppr-styles", get_stylesheet_directory_uri() . '/assets/css/ppr-styles.css', array(), wp_get_theme()->get('Version'));
         wp_enqueue_style("ppr-calc-style", get_stylesheet_directory_uri() . '/assets/css/calculator-form.css', array(), wp_get_theme()->get('Version'));
+        wp_enqueue_style("ppr-wp-forms", get_stylesheet_directory_uri() . '/assets/css/ppr-wp-forms.css', array(), wp_get_theme()->get('Version'));
     }
 endif;
 add_action('wp_enqueue_scripts', 'abc_styles');

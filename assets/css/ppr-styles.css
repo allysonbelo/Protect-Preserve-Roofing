@@ -214,9 +214,10 @@
     align-items: center !important;
   }
 
-}
+  .ppr-template-clay-roof-tile-bg {
+    background-color: var(--wp--preset--color--ppr-white) !important;
+  }
 
-@media screen and (max-width: 590px) {
   .ppr-build-price-banner-cover {
     display: block !important;
   }
@@ -225,6 +226,44 @@
     padding: 0px !important;
     position: relative !important;
   }
+
+  .ppr-lets-talk-container {
+    padding-bottom: 40px !important;
+  }
+
+}
+
+@media screen and (max-width: 720px) {
+
+  .ppr-image-margin-right {
+    padding-right: 0px !important;
+  }
+
+  .ppr-tile-roof-container {
+    margin-top: 19.06rem !important;
+  }
+
+  .ppr-tile-roof-title {
+    position: absolute;
+    z-index: 1;
+    bottom: 100%;
+    left: 50%;
+    transform: translate(-50%, -50px);
+    width: 320px;
+  }
+
+  .ppr-tile-roof-image {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, 10px);
+    width: 400px;
+    bottom: 0px;
+    height: 372px;
+  }
+
+  .ppr-work-with-group {
+    border-bottom: 0px !important;
+  }
 }
 
 @media (min-width: 780px) {
@@ -232,6 +271,11 @@
     position: absolute;
     bottom: -300px;
   }
+
+}
+
+.ppr-lets-talk-container-p a:hover{
+  color: var(--wp--preset--color--ppr-text) !important;
 }
 
 .ppr-title-wrapper {

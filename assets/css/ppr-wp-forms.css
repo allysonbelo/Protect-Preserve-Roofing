@@ -1,0 +1,27 @@
+.ppr-form-container {
+
+    & .forminator-field:has(button){
+        display: grid;
+    }
+
+    & label {
+        color: var(--wp--preset--color--ppr-text);
+        font-weight: 500 !important;
+        font-size: 0.8rem !important;
+    }
+
+    & input {
+        background-color: #FEFEFC;
+        border: 1px solid #60656933 !important;
+        border-radius: 5px !important;
+    }
+}
+
+.ppr-form-button {
+    all: unset;
+    background-color: var(--wp--preset--color--ppr-primary);
+    color: var(--wp--preset--color--ppr-white);
+    border-radius: 50px !important;
+    justify-self: self-end;
+    padding: 10px 50px !important;
+}
