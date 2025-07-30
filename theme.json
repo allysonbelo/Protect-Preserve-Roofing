@@ -197,7 +197,7 @@
                     "fontFamily": "var(--wp--preset--font-family--montserrat)",
                     "fontWeight": "600",
                     "lineHeight": "var(--wp--custom--line-height--small)",
-                    "fontSize": "3rem"
+                    "fontSize": "5rem"
                 }
             },
             "h2": {
@@ -205,7 +205,7 @@
                     "fontFamily": "var(--wp--preset--font-family--montserrat)",
                     "fontWeight": "600",
                     "lineHeight": "var(--wp--custom--line-height--small)",
-                    "fontSize": "1.875rem"
+                    "fontSize": "2.5rem"
                 }
             },
             "h3": {
@@ -213,7 +213,7 @@
                     "fontFamily": "var(--wp--preset--font-family--montserrat)",
                     "fontWeight": "600",
                     "lineHeight": "var(--wp--custom--line-height--small)",
-                    "fontSize": "1.953rem"
+                    "fontSize": "1.875rem"
                 }
             },
             "h4": {

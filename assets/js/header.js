@@ -79,37 +79,81 @@ window.addEventListener("load", function () {
 });
 
 // cards de reviews
-document.addEventListener("DOMContentLoaded", function () {
-  const container = document.querySelector(".ppr-container-cards");
-  const nextBtn = document.querySelector(".ppr-next-btn");
-  const prevBtn = document.querySelector(".ppr-prev-btn");
+const container = document.querySelector(".ppr-container-cards");
+if (container) {
+  document.addEventListener("DOMContentLoaded", function () {
+    const nextBtn = document.querySelector(".ppr-next-btn");
+    const prevBtn = document.querySelector(".ppr-prev-btn");
 
-  nextBtn.addEventListener("click", function () {
-    const firstCard = container.querySelector(".ppr-container-cards-card");
-    if (firstCard) {
-      firstCard.classList.add("fade-out");
-      setTimeout(() => {
-        container.appendChild(firstCard);
-        firstCard.classList.remove("fade-out");
-        firstCard.classList.add("fade-in");
+    nextBtn.addEventListener("click", function () {
+      const firstCard = container.querySelector(".ppr-container-cards-card");
+      if (firstCard) {
+        firstCard.classList.add("fade-out");
         setTimeout(() => {
-          firstCard.classList.remove("fade-in");
+          container.appendChild(firstCard);
+          firstCard.classList.remove("fade-out");
+          firstCard.classList.add("fade-in");
+          setTimeout(() => {
+            firstCard.classList.remove("fade-in");
+          }, 500);
+        }, 400); // tempo para a animação de saída
+      }
+    });
+
+    prevBtn.addEventListener("click", function () {
+      const cards = container.querySelectorAll(".ppr-container-cards-card");
+      if (cards.length > 0) {
+        const lastCard = cards[cards.length - 1];
+        lastCard.classList.add("fade-in");
+        container.insertBefore(lastCard, cards[0]);
+
+        setTimeout(() => {
+          lastCard.classList.remove("fade-in");
         }, 500);
-      }, 400); // tempo para a animação de saída
+      }
+    });
+  });
+}
+// cards de reviews
+
+document.addEventListener("DOMContentLoaded", function () {
+  const priceInputs = document.querySelectorAll(".ppr-minimum-price input, .ppr-maximum-price input");
+
+  function hidePrices() {
+    priceInputs.forEach(input => input.style.display = "none");
+  }
+
+  function showPrices() {
+    priceInputs.forEach(input => input.style.display = "block");
+  }
+
+  // Esconde no carregamento inicial
+  hidePrices();
+
+  // Evento de clique no botão personalizado
+  document.addEventListener("click", function (event) {
+    if (event.target.closest(".ppr-custom-btn-calc")) {
+      const name = document.querySelector(".ppr-calc-name input");
+      const email = document.querySelector(".ppr-calc-email input");
+      const phone = document.querySelector(".ppr-calc-phone input");
+
+      const isNameValid = name && name.value.trim().length > 1;
+      const isEmailValid = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      const isPhoneValid = phone && phone.value.trim().length >= 8;
+
+      if (isNameValid && isEmailValid && isPhoneValid) {
+        showPrices();
+        console.log("Campos validados e preços exibidos.");
+      } else {
+        console.log("Preencha corretamente os campos antes de mostrar os preços.");
+        alert("Por favor, preencha corretamente todos os campos antes de continuar.");
+      }
     }
   });
 
-  prevBtn.addEventListener("click", function () {
-    const cards = container.querySelectorAll(".ppr-container-cards-card");
-    if (cards.length > 0) {
-      const lastCard = cards[cards.length - 1];
-      lastCard.classList.add("fade-in");
-      container.insertBefore(lastCard, cards[0]);
-
-      setTimeout(() => {
-        lastCard.classList.remove("fade-in");
-      }, 500);
-    }
+  // Quando o Forminator concluir o envio, mostra os preços novamente
+  document.addEventListener("forminator:form:submit:success", function () {
+    showPrices();
+    console.log("Envio concluído — preços mostrados novamente.");
   });
 });
-// cards de reviews

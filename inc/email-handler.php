@@ -93,7 +93,7 @@ function handle_send_quote_email() {
 
     $headers = array(
         'Content-Type: text/html; charset=UTF-8',
-        'From: Your Website <contact@protectpreserveroofing.com>', // IMPORTANT: Change this to your website's email
+        'From: Your Website <allysonbelo@gmail.com>', // IMPORTANT: Change this to your website's email
         'Reply-To: ' . $user_name . ' <' . $user_email . '>',
     );
 
