@@ -227,10 +227,6 @@
     position: relative !important;
   }
 
-  .ppr-lets-talk-container {
-    padding-bottom: 40px !important;
-  }
-
 }
 
 @media screen and (max-width: 720px) {
@@ -264,6 +260,15 @@
   .ppr-work-with-group {
     border-bottom: 0px !important;
   }
+
+  .ppr-cover-membrane-image img {
+    transform: scaleX(-1);
+    object-position: 100% 57% !important;
+  }
+
+  .ppr-template-menbrane-title {
+    text-align: left !important;
+  }
 }
 
 @media (min-width: 780px) {
@@ -274,7 +279,56 @@
 
 }
 
-.ppr-lets-talk-container-p a:hover{
+.ppr-faq-template-title,
+.ppr-faq-content {
+  color: var(--wp--preset--color--ppr-text);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.ppr-faq-content a {
+  text-decoration: underline;
+  color: #00626d !important;
+}
+
+.rank-math-question {
+  position: relative;
+  cursor: pointer;
+}
+
+.rank-math-question::after {
+  content: '';
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%) rotate(0deg);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--wp--preset--color--ppr-text);
+  transition: transform 0.3s ease;
+}
+
+.rank-math-list-item.open .rank-math-question::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.rank-math-list-item::marker {
+  color: var(--wp--preset--color--ppr-text) !important;
+}
+
+.rank-math-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease-out;
+}
+
+.rank-math-list-item.open .rank-math-answer {
+  max-height: 500px;
+}
+
+.ppr-lets-talk-container-p a:hover {
   color: var(--wp--preset--color--ppr-text) !important;
 }
 
