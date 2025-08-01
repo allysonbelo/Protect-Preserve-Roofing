@@ -23,13 +23,18 @@
                 },
                 {
                     "slug": "ppr-text",
-                    "color": "#656B6F",
+                    "color": "#54595c",
                     "name": "Text Color"
                 },
                 {
                     "slug": "ppr-white",
                     "color": "#FFFFFF",
                     "name": "White"
+                },
+                {
+                    "slug": "ppr-bg-gray",
+                    "color": "#F0F0F0",
+                    "name": "Gray"
                 }
             ]
         },

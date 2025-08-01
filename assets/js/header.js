@@ -157,3 +157,27 @@ document.addEventListener("DOMContentLoaded", function () {
     console.log("Envio concluído — preços mostrados novamente.");
   });
 });
+
+
+// faq
+
+const faqItems = document.querySelectorAll('.rank-math-list-item');
+
+// Loop through each item to set up the initial state
+faqItems.forEach((item, index) => {
+    // Add the 'open' class to the first item on page load
+    if (index === 0) {
+        item.classList.add('open');
+    }
+
+    // Get the question for the current item
+    const question = item.querySelector('.rank-math-question');
+
+    // Add a click listener to the question
+    question.addEventListener('click', () => {
+        // Toggle the 'open' class on the clicked item
+        item.classList.toggle('open');
+    });
+});
+
+// faq
