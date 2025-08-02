@@ -269,6 +269,19 @@
   .ppr-template-menbrane-title {
     text-align: left !important;
   }
+
+  .ppr-template-tarp-cover {
+    height: 300px;
+    overflow: hidden;
+
+    & img{
+      height: auto !important;
+    }
+  }
+
+  .ppr-template-tarp-container {
+    max-width: 100%;
+  }
 }
 
 @media (min-width: 780px) {
@@ -277,6 +290,16 @@
     bottom: -300px;
   }
 
+  .ppr-template-tarp-ballon {
+    right: 12%;
+    bottom: -130px;
+    position: absolute;
+    z-index: 2;
+  }
+}
+
+.ppr-list-padding {
+  padding: 0px 0px 0px 15px;
 }
 
 .ppr-faq-template-title,
