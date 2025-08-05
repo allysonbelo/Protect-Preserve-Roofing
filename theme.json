@@ -4,7 +4,7 @@
     "settings": {
         "appearanceTools": true,
         "layout": {
-            "contentSize": "800px",
+            "contentSize": "1100px",
             "wideSize": "1183px"
         },
         "color": {
@@ -202,7 +202,7 @@
                     "fontFamily": "var(--wp--preset--font-family--montserrat)",
                     "fontWeight": "600",
                     "lineHeight": "var(--wp--custom--line-height--small)",
-                    "fontSize": "5rem"
+                    "fontSize": "6.3rem"
                 }
             },
             "h2": {
@@ -254,7 +254,7 @@
                 },
                 ":hover": {
                     "color": {
-                        "text": "var(--wp--preset--color--ppr-primary) !important"
+                        "text": "var(--wp--preset--color--ppr-primary) "
                     }
                 }
             }
