@@ -117,14 +117,16 @@ if (container) {
 // cards de reviews
 
 document.addEventListener("DOMContentLoaded", function () {
-  const priceInputs = document.querySelectorAll(".ppr-minimum-price input, .ppr-maximum-price input");
+  const priceInputs = document.querySelectorAll(
+    ".ppr-minimum-price input, .ppr-maximum-price input"
+  );
 
   function hidePrices() {
-    priceInputs.forEach(input => input.style.display = "none");
+    priceInputs.forEach((input) => (input.style.display = "none"));
   }
 
   function showPrices() {
-    priceInputs.forEach(input => input.style.display = "block");
+    priceInputs.forEach((input) => (input.style.display = "block"));
   }
 
   // Esconde no carregamento inicial
@@ -138,15 +140,20 @@ document.addEventListener("DOMContentLoaded", function () {
       const phone = document.querySelector(".ppr-calc-phone input");
 
       const isNameValid = name && name.value.trim().length > 1;
-      const isEmailValid = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      const isEmailValid =
+        email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
       const isPhoneValid = phone && phone.value.trim().length >= 8;
 
       if (isNameValid && isEmailValid && isPhoneValid) {
         showPrices();
         console.log("Campos validados e preços exibidos.");
       } else {
-        console.log("Preencha corretamente os campos antes de mostrar os preços.");
-        alert("Por favor, preencha corretamente todos os campos antes de continuar.");
+        console.log(
+          "Preencha corretamente os campos antes de mostrar os preços."
+        );
+        alert(
+          "Por favor, preencha corretamente todos os campos antes de continuar."
+        );
       }
     }
   });
@@ -158,26 +165,61 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-
 // faq
 
-const faqItems = document.querySelectorAll('.rank-math-list-item');
+const faqItems = document.querySelectorAll(".rank-math-list-item");
 
 // Loop through each item to set up the initial state
 faqItems.forEach((item, index) => {
-    // Add the 'open' class to the first item on page load
-    if (index === 0) {
-        item.classList.add('open');
-    }
+  // Add the 'open' class to the first item on page load
+  if (index === 0) {
+    item.classList.add("open");
+  }
 
-    // Get the question for the current item
-    const question = item.querySelector('.rank-math-question');
+  // Get the question for the current item
+  const question = item.querySelector(".rank-math-question");
 
-    // Add a click listener to the question
-    question.addEventListener('click', () => {
-        // Toggle the 'open' class on the clicked item
-        item.classList.toggle('open');
-    });
+  // Add a click listener to the question
+  question.addEventListener("click", () => {
+    // Toggle the 'open' class on the clicked item
+    item.classList.toggle("open");
+  });
 });
 
 // faq
+
+// play videos
+
+document.querySelectorAll('.custom-video-container').forEach(container => {
+  const video = container.querySelector('figure video');
+  const button = container.querySelector('.play-btn');
+
+  if (video && button) {
+    // botão play
+    button.addEventListener('click', () => {
+      if (video.paused) {
+        video.play();
+        button.style.display = 'none';
+      }
+    });
+
+    // toggle ao clicar no vídeo
+    video.addEventListener('click', () => {
+      if (video.paused) {
+        video.play();
+        button.style.display = 'none';
+      } else {
+        video.pause();
+        button.style.display = 'block';
+      }
+    });
+
+    // ao terminar, mostra botão
+    video.addEventListener('ended', () => {
+      button.style.display = 'block';
+    });
+  }
+});
+
+
+// play videos

@@ -305,11 +305,69 @@
     }
   }
 
-  .ppr-template-metal-column-mobile{
+  .ppr-template-metal-column-mobile {
     background-color: var(--wp--preset--color--ppr-white) !important;
   }
 
+  .ppr-template-ashalt-grid {
+    display: flex !important;
+    flex-direction: column-reverse;
+
+    & img {
+      height: auto !important;
+      min-height: auto !important;
+    }
+
+    & .wp-block-cover {
+      min-height: 300px !important;
+    }
+
+    & .ppr-template-grid-ashalt {
+      margin: 0px !important;
+    }
+  }
+
+  .ppr-template-shingle-cover {
+    min-height: 300px !important;
+
+    & .is-layout-constrained> :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
+      margin-left: 0px !important;
+    }
+
+    & p {
+      text-align: left !important;
+      max-width: 50% !important;
+    }
+  }
+
+  .ppr-template-shingler-column {
+
+    & .wp-block-cover {
+      min-height: 300px !important;
+    }
+
+    & .ppr-template-shingler-column {
+      padding: 30px !important;
+      justify-content: center;
+    }
+  }
+
 }
+
+.custom-video-container {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
 
 @media (min-width: 780px) {
   .ppr-build-price-banner-cover-title {
@@ -323,10 +381,6 @@
     position: absolute;
     z-index: 2;
   }
-}
-
-.ppr-template-metal-p a:hover{
-  /* color:var(--wp--preset--color--ppr-secondary) !important; */
 }
 
 .ppr-list-padding {
