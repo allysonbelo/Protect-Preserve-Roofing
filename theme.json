@@ -23,7 +23,8 @@
                 },
                 {
                     "slug": "ppr-text",
-                    "color": "#54595c",
+
+                    "color": "#4b4f52",
                     "name": "Text Color"
                 },
                 {
@@ -33,7 +34,7 @@
                 },
                 {
                     "slug": "ppr-bg-gray",
-                    "color": "#F0F0F0",
+                    "color": "#EEEEEE",
                     "name": "Gray"
                 }
             ]
