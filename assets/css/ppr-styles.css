@@ -314,7 +314,8 @@
     background-color: var(--wp--preset--color--ppr-secondary) !important;
   }
 
-  .ppr-template-ashalt-grid, .ppr-template-new-roof-grid {
+  .ppr-template-ashalt-grid,
+  .ppr-template-new-roof-grid {
     display: flex !important;
     flex-direction: column-reverse;
 
@@ -356,6 +357,8 @@
       padding: 30px !important;
       justify-content: center;
     }
+
+
   }
 
   .ppr-template-reroof-cover {
@@ -386,10 +389,31 @@
     }
   }
 
-  .ppr-template-new-roof-cover{
-        min-height: 500px !important;
+  .ppr-template-new-roof-cover {
+    min-height: 500px !important;
   }
 
+  .ppr-template-about-us {
+    align-items: center !important;
+  }
+
+  .ppr-template-about-us-column-content {
+    padding-right: var(--wp--preset--spacing--30) !important;
+    padding-left: var(--wp--preset--spacing--30) !important;
+  }
+
+  .ppr-template-about-us-column-group p {
+    max-width: 100% !important;
+  }
+
+  .ppr-template-about-us-columns {
+    padding: 10px !important;
+  }
+
+}
+
+.ppr-template-about-us-image {
+  margin-left: -80px !important;
 }
 
 .ppr-list-space {
