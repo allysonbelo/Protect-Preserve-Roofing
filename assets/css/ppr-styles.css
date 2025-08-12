@@ -410,6 +410,19 @@
     padding: 10px !important;
   }
 
+  .ppr-template-roof-repair-cover {
+    min-height: 190px !important;
+
+    & img {
+      width: 70% !important;
+      height: auto !important;
+    }
+  }
+
+  .ppr-template-roof-repair-grid {
+    gap: var(--wp--preset--spacing--50) !important;
+  }
+
 }
 
 .ppr-template-about-us-image {
