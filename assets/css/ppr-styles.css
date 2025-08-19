@@ -176,7 +176,7 @@
 
   .ppr-review-section {
     border-radius: 0px 0px 50px 50px;
-    padding-top: 0px !important;
+    padding: 0px !important;
   }
 
   .ppr-faq-title {
@@ -206,6 +206,7 @@
 
   .ppr-build-price-banner-cover {
     display: block !important;
+    padding-bottom: 0px !important;
   }
 
   .ppr-build-price-banner-cover-title {
@@ -213,7 +214,23 @@
     position: relative !important;
   }
 
+  .ppr-template-single {
+    display: block !important;
+    padding-bottom: 0px !important;
+
+    & img {
+      z-index: -1;
+    }
+  }
+
 }
+
+.ppr-template-single {
+  & img {
+    z-index: -1;
+  }
+}
+
 
 @media screen and (max-width: 780px) {
 
@@ -314,7 +331,7 @@
     background-color: var(--wp--preset--color--ppr-secondary) !important;
   }
 
-  .ppr-template-ashalt-grid,
+  .aaaaaaaaaaa, .ppr-template-ashalt-grid,
   .ppr-template-new-roof-grid {
     display: flex !important;
     flex-direction: column-reverse;
@@ -423,6 +440,40 @@
     gap: var(--wp--preset--spacing--50) !important;
   }
 
+}
+
+.ppr-comments-form {
+
+  & input:focus, & textarea:focus {
+    outline: 1px solid var(--wp--preset--color--ppr-primary);
+    border: 1px solid var(--wp--preset--color--ppr-primary);
+  }
+
+  & input, & textarea{
+    border: 1px solid #E7E7E7;
+    border-radius: 4px;
+    background-color: #FAFAFA;
+    color: var(--wp--preset--color--ppr-text);
+  }
+
+  & .form-submit {
+    display: grid;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  & input#submit {
+    background-color: var(--wp--preset--color--ppr-primary);
+    border-radius: 100px;
+    font-weight: 500;
+    border: none;
+    color: var(--wp--preset--color--ppr-white);
+  }
+}
+
+.ppr-template-single-cta {
+  position: sticky;
+  top: 140px;
 }
 
 .wp-block-query-pagination-numbers {
@@ -624,7 +675,7 @@
 
 .ppr-container-cards {
   position: absolute;
-  right: -640px;
+  right: -680px;
   display: flex !important;
   overflow: hidden;
 }
