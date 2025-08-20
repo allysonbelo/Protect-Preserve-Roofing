@@ -115,3 +115,11 @@ function meutema_enqueue_block_visibility_assets()
 add_action('enqueue_block_editor_assets', 'meutema_enqueue_block_visibility_assets');
 add_action('wp_enqueue_scripts', 'meutema_enqueue_block_visibility_assets');
 add_action('enqueue_block_assets', 'meutema_enqueue_block_visibility_assets');
+
+// Excluir páginas dos resultados de busca
+function ppr_exclude_pages_from_search( $query ) {
+    if ( $query->is_search() && $query->is_main_query() && !is_admin() ) {
+        $query->set( 'post_type', 'post' ); // Garante que só posts apareçam
+    }
+}
+add_action( 'pre_get_posts', 'ppr_exclude_pages_from_search' );

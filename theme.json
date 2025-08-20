@@ -331,6 +331,11 @@
             "title": "Header"
         },
         {
+            "name": "header-bg",
+            "area": "header",
+            "title": "Header BG"
+        },
+        {
             "name": "footer",
             "area": "footer",
             "title": "Footer"
