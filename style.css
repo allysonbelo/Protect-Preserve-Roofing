@@ -11,3 +11,7 @@ Requires PHP: 8.0.0
 Tags: full-site-editing, block-based, roofing, construction, business, corporate
 Text Domain: protect-preserve-roofing
 */
+
+:where(.editor-styles-wrapper) a:where(:not(.wp-element-button)) {
+    color: var(--wp--preset--color--ppr-primary);
+}

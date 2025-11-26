@@ -1,6 +1,6 @@
 .ppr-form-container {
 
-    & .forminator-field:has(button){
+    & .forminator-field:has(button) {
         display: grid;
     }
 
@@ -10,11 +10,51 @@
         font-size: 0.8rem !important;
     }
 
-    & input{
+    & input,
+    & textarea {
         background-color: #FEFEFC;
         border: 1px solid #60656933 !important;
         border-radius: 5px !important;
     }
+
+    & span {
+        background-color: #FEFEFC;
+        border: none;
+    }
+
+    .select2-selection--single {
+        background-color: #FEFEFC;
+        border: 1px solid #60656933 !important;
+        border-radius: 5px !important;
+
+
+        & span {
+            color: var(--wp--preset--color--ppr-text);
+        }
+
+    }
+}
+
+.ppr-form-gap {
+
+    & .forminator-custom-form,
+    & .forminator-row {
+        gap: 20px;
+        display: grid;
+    }
+
+    & .forminator-row {
+        margin-bottom: 0px !important;
+    }
+
+    & .forminator-col {
+        margin-bottom: 0px !important;
+    }
+}
+
+.forminator-checkbox__wrapper {
+    display: flex !important;
+    align-items: center !important;
 }
 
 .ppr-form-button {
@@ -24,4 +64,18 @@
     border-radius: 50px !important;
     justify-self: self-end;
     padding: 10px 50px !important;
+    max-width: 140px !important;
+}
+
+.forminator-radio-image>span {
+    background-repeat: no-repeat !important;
+    background-position: center;
+    background-size: contain;
+}
+
+.ppr-slope-calc-radio .forminator-radio-image>span {
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+
 }
