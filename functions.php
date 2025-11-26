@@ -8,7 +8,7 @@ if (!function_exists('abc_theme_support')) {
         add_theme_support('wp-block-styles');
         add_editor_style('style.css');
         add_theme_support('block-templates');
-        add_theme_support( 'align-wide' );
+        add_theme_support('align-wide');
         add_theme_support('editor-styles');
         add_theme_support('responsive-embeds');
     }
@@ -23,10 +23,18 @@ if (!function_exists('abc_styles')) :
     function abc_styles()
     {
         // Estilos principais
-        wp_enqueue_style('abc-style', get_stylesheet_uri(), array(), wp_get_theme()->get('Version'));
-        wp_enqueue_style("ppr-styles", get_stylesheet_directory_uri() . '/assets/css/ppr-styles.css', array(), wp_get_theme()->get('Version'));
-        wp_enqueue_style("ppr-calc-style", get_stylesheet_directory_uri() . '/assets/css/calculator-form.css', array(), wp_get_theme()->get('Version'));
-        wp_enqueue_style("ppr-wp-forms", get_stylesheet_directory_uri() . '/assets/css/ppr-wp-forms.css', array(), wp_get_theme()->get('Version'));
+        // wp_enqueue_style("ppr-styles", get_stylesheet_directory_uri() . '/assets/css/ppr-styles.css', array(), wp_get_theme()->get('Version'));
+        // wp_enqueue_style("ppr-calc-style", get_stylesheet_directory_uri() . '/assets/css/calculator-form.css', array(), wp_get_theme()->get('Version'));
+        // wp_enqueue_style("ppr-wp-forms", get_stylesheet_directory_uri() . '/assets/css/ppr-wp-forms.css', array(), wp_get_theme()->get('Version'));
+        // wp_enqueue_style("ppr-animations", get_stylesheet_directory_uri() . '/assets/css/animations.css', array(), wp_get_theme()->get('Version'));
+        // wp_enqueue_style("ppr-faq", get_stylesheet_directory_uri() . '/assets/css/faq.css', array(), wp_get_theme()->get('Version'));
+
+        // minified
+        wp_enqueue_style("ppr-styles", get_stylesheet_directory_uri() . '/assets/css/ppr-styles.min.css', array(), wp_get_theme()->get('Version'));
+        wp_enqueue_style("ppr-calc-style", get_stylesheet_directory_uri() . '/assets/css/calculator-form.min.css', array(), wp_get_theme()->get('Version'));
+        wp_enqueue_style("ppr-wp-forms", get_stylesheet_directory_uri() . '/assets/css/ppr-wp-forms.min.css', array(), wp_get_theme()->get('Version'));
+        wp_enqueue_style("ppr-animations", get_stylesheet_directory_uri() . '/assets/css/animations.min.css', array(), wp_get_theme()->get('Version'));
+        wp_enqueue_style("ppr-faq", get_stylesheet_directory_uri() . '/assets/css/faq.min.css', array(), wp_get_theme()->get('Version'));
     }
 endif;
 add_action('wp_enqueue_scripts', 'abc_styles');
@@ -56,28 +64,52 @@ if (!function_exists('ppr_scripts')) :
     function ppr_scripts()
     {
         wp_enqueue_script(
-            'header-js', // Handle do script
+            'ppr-header', // Handle do script
             get_template_directory_uri() . '/assets/js/header.js',
             array(),
             wp_get_theme()->get('Version'),
             true // This 'true' means it loads in the footer, right before </body>
         );
 
-        // --- ADIÇÃO CRÍTICA: Localiza ajaxurl para o script 'header-js' ---
-        wp_localize_script(
-            'header-js', // O handle do script ao qual você está anexando 'ajaxurl'
-            'ajaxurl',   // O nome da variável JavaScript que será criada
-            admin_url('admin-ajax.php') // O valor da variável (a URL do AJAX do WordPress)
-        );
-        // ------------------------------------------------------------------
-
         wp_enqueue_script(
-            'calc-form-js', // Handle do script
-            get_template_directory_uri() . '/assets/js/calculator-form.js',
+            'ppr-animate',
+            get_template_directory_uri() . '/assets/js/animate.js',
             array(),
             wp_get_theme()->get('Version'),
-            true // This 'true' means it loads in the footer, right before </body>
+            true
         );
+
+        wp_enqueue_script(
+            'ppr-video-player',
+            get_template_directory_uri() . '/assets/js/video-player.js',
+            array(),
+            wp_get_theme()->get('Version'),
+            true
+        );
+
+        wp_enqueue_script(
+            'ppr-faq',
+            get_template_directory_uri() . '/assets/js/faq.js',
+            array(),
+            wp_get_theme()->get('Version'),
+            true
+        );
+
+                wp_enqueue_script(
+            'cards-review',
+            get_template_directory_uri() . '/assets/js/cards-review.js',
+            array(),
+            wp_get_theme()->get('Version'),
+            true
+        );
+
+        // --- ADIÇÃO CRÍTICA: Localiza ajaxurl para o script 'header-js' ---
+        // wp_localize_script(
+        //     'header',
+        //     'ajaxurl',
+        //     admin_url('admin-ajax.php')
+        // );
+        // ------------------------------------------------------------------
     }
 endif;
 
@@ -117,9 +149,21 @@ add_action('wp_enqueue_scripts', 'meutema_enqueue_block_visibility_assets');
 add_action('enqueue_block_assets', 'meutema_enqueue_block_visibility_assets');
 
 // Excluir páginas dos resultados de busca
-function ppr_exclude_pages_from_search( $query ) {
-    if ( $query->is_search() && $query->is_main_query() && !is_admin() ) {
-        $query->set( 'post_type', 'post' ); // Garante que só posts apareçam
+function ppr_exclude_pages_from_search($query)
+{
+    if ($query->is_search() && $query->is_main_query() && !is_admin()) {
+        $query->set('post_type', 'post'); // Garante que só posts apareçam
     }
 }
-add_action( 'pre_get_posts', 'ppr_exclude_pages_from_search' );
+add_action('pre_get_posts', 'ppr_exclude_pages_from_search');
+
+// Remover camp de website
+
+add_filter('comment_form_default_fields', 'unset_url_field');
+function unset_url_field($fields)
+{
+    if (isset($fields['url'])) {
+        unset($fields['url']);
+    }
+    return $fields;
+}

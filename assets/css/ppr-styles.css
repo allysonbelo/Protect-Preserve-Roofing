@@ -1,3 +1,11 @@
+html{
+  scroll-behavior: smooth;
+}
+
+div#pprform{
+  scroll-margin-top: 50px !important;
+}
+
 .ppr-header {
   position: fixed !important;
   z-index: 9;
@@ -19,7 +27,7 @@
 }
 
 .ppr-header.scrolled {
-  background-color: #0000009f;
+  background-color: #324252;
   transition: background-color 0.5s ease-in-out;
 }
 
@@ -40,7 +48,27 @@
   display: block;
 }
 
+.ppr-text-aligns-left {
+  text-align: left !important;
+}
+
+.ppr-form-button-landing-page{
+  background-color: red;
+}
+
 @media screen and (max-width: 590px) {
+
+  .ppr-reviwes-cards-card {
+    padding: 0 30px !important;
+  }
+
+  .ppr-next-btn {
+    right: -300px !important;
+  }
+
+  .ppr-prev-btn {
+    left: -41px !important;
+  }
 
   .wp-block-navigation-submenu>.wp-block-navigation__submenu-container {
     display: none;
@@ -79,15 +107,6 @@
     justify-content: center;
   }
 
-  .ppr-cover-group-wrapper {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-
   .ppr-home-banner-content {
     position: relative;
     top: -80px;
@@ -99,27 +118,47 @@
   }
 
   .ppr-home-banner-cards {
-    position: absolute;
+    position: fixed;
     bottom: 0px;
     width: 100%;
+    z-index: 10;
   }
 
   .ppr-home-banner-card {
     border-radius: 30px 30px 0px 0px !important;
     border: none;
-    height: 120px;
+    /* height: 120px; */
 
     & img {
       width: 30px !important;
     }
 
     & .wp-block-cover {
-      min-height: 100px;
+      min-height: 80px !important;
     }
 
     & p {
       font-size: clamp(12px, 3.2vw, 14px) !important;
+      line-height: 12px;
     }
+
+  }
+
+  .ppr-home-banner-cards,
+  .ppr-home-banner-cards.only-mobile {
+    transition: opacity 0.3s ease;
+  }
+
+  .ppr-home-banner-cards-grid .ppr-home-banner-card:nth-child(1) {
+    background-color: #059c00 !important;
+  }
+
+  .ppr-home-banner-cards-grid .ppr-home-banner-card:nth-child(2) {
+    background-color: #00bacf !important;
+  }
+
+  .ppr-home-banner-cards-grid .ppr-home-banner-card:nth-child(3) {
+    background-color: #f2881d !important;
   }
 
   .ppr-our-services-img {
@@ -171,7 +210,17 @@
     max-width: 400px;
     display: flex !important;
     overflow: hidden;
-    padding-left: 65px !important;
+    padding-left: 55px !important;
+  }
+
+  .ppr-container-cards.landing-page {
+    left: 50%;
+    right: auto !important;
+    max-width: 400px;
+    display: flex !important;
+    overflow: hidden;
+    padding-left: 55px !important;
+    position: relative;
   }
 
   .ppr-review-section {
@@ -207,6 +256,7 @@
   .ppr-build-price-banner-cover {
     display: block !important;
     padding-bottom: 0px !important;
+    padding: 0px !important;
   }
 
   .ppr-build-price-banner-cover-title {
@@ -231,15 +281,26 @@
   }
 }
 
+.ppr-landing-page-review{
+  box-shadow: inset 0px 0px 10px 1px #898989;
+}
+
+@media screen and (min-width: 1200px) {
+  .ppr-cards-review-landing-page {
+    .ppr-container-cards.landing-page {
+      max-width: 1200px !important;
+    }
+
+    .ppr-next-btn {
+      right: -1095px;
+    }
+  }
+}
 
 @media screen and (max-width: 780px) {
 
   .ppr-image-margin-right {
     padding-right: 0px !important;
-  }
-
-  .ppr-tile-roof-container {
-    margin-top: 19.06rem !important;
   }
 
   .ppr-tile-roof-title {
@@ -278,7 +339,16 @@
     overflow: hidden;
 
     & img {
-      height: auto !important;
+      height: 300px !important;
+    }
+  }
+
+  .ppr-template-tarp-cover-2 {
+    min-height: 300px !important;
+    overflow: hidden;
+
+    & img {
+      height: 300px !important;
     }
   }
 
@@ -331,7 +401,8 @@
     background-color: var(--wp--preset--color--ppr-secondary) !important;
   }
 
-  .aaaaaaaaaaa, .ppr-template-ashalt-grid,
+  .ppr-access-my-roof-column,
+  .ppr-template-ashalt-grid,
   .ppr-template-new-roof-grid {
     display: flex !important;
     flex-direction: column-reverse;
@@ -363,8 +434,7 @@
     }
   }
 
-  .ppr-template-shingler-column,
-  .ppr-template-reroof-column {
+  .ppr-template-shingler-column {
 
     & .wp-block-cover {
       min-height: 300px !important;
@@ -374,7 +444,6 @@
       padding: 30px !important;
       justify-content: center;
     }
-
 
   }
 
@@ -440,16 +509,56 @@
     gap: var(--wp--preset--spacing--50) !important;
   }
 
+  .ppr-template-home-columns {
+    background-color: var(--wp--preset--color--ppr-bg-gray) !important;
+  }
+
+  .ppr-template-home-column {
+    background-color: var(--wp--preset--color--ppr-bg-gray) !important;
+    color: var(--wp--preset--color--ppr-secondary) !important;
+
+    & h2 {
+      text-align: left !important;
+    }
+  }
+
+  .ppr-cover-group-wrapper {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    /* align-items: center;
+    justify-content: flex-end; */
+    position: relative;
+  }
+
+  .ppr-header header nav,
+  .ppr-header-menu {
+    order: 2;
+  }
+
+}
+
+.ppr-header-phone-border {
+  position: relative;
+  z-index: 4;
+  margin-right: -11px !important;
+  background: #004653;
+
+  & figure {
+    border-radius: 6px;
+  }
 }
 
 .ppr-comments-form {
 
-  & input:focus, & textarea:focus {
+  & input:focus,
+  & textarea:focus {
     outline: 1px solid var(--wp--preset--color--ppr-primary);
     border: 1px solid var(--wp--preset--color--ppr-primary);
   }
 
-  & input, & textarea{
+  & input,
+  & textarea {
     border: 1px solid #E7E7E7;
     border-radius: 4px;
     background-color: #FAFAFA;
@@ -548,10 +657,6 @@
 
 
 @media (min-width: 780px) {
-  .ppr-build-price-banner-cover-title {
-    position: absolute;
-    bottom: -300px;
-  }
 
   .ppr-template-tarp-ballon {
     right: 12%;
@@ -563,51 +668,6 @@
 
 .ppr-list-padding {
   padding: 0px 0px 0px 15px;
-}
-
-.ppr-faq-template-title,
-.ppr-faq-content {
-  color: var(--wp--preset--color--ppr-text);
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.ppr-faq-content a {
-  text-decoration: underline;
-  color: #00626d !important;
-}
-
-.rank-math-question {
-  position: relative;
-  cursor: pointer;
-}
-
-.rank-math-question::after {
-  content: '';
-  position: absolute;
-  right: 15px;
-  top: 50%;
-  transform: translateY(-50%) rotate(0deg);
-  width: 0;
-  height: 0;
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-top: 6px solid var(--wp--preset--color--ppr-text);
-  transition: transform 0.3s ease;
-}
-
-.rank-math-list-item.open .rank-math-question::after {
-  transform: translateY(-50%) rotate(180deg);
-}
-
-.rank-math-list-item::marker {
-  color: var(--wp--preset--color--ppr-text) !important;
-}
-
-.rank-math-answer {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.5s ease-out;
 }
 
 .rank-math-list-item.open .rank-math-answer {
@@ -674,8 +734,6 @@
 }
 
 .ppr-container-cards {
-  position: absolute;
-  right: -680px;
   display: flex !important;
   overflow: hidden;
 }
@@ -700,12 +758,21 @@
   position: absolute;
   top: 50%;
   transform: translate(0px, -50%);
+
+  & a {
+    pointer-events: none;
+    opacity: 0;
+  }
 }
 
 .ppr-prev-btn,
 .ppr-next-btn {
   position: absolute;
   border: 0px;
+
+  & a {
+    color: white !important;
+  }
 
   &:hover a {
     background-color: transparent !important;
@@ -741,7 +808,7 @@
     height: 10px;
     position: absolute;
     top: 42%;
-    right: 30px;
+    right: 15px;
     transform: translate(20px, -50%) rotate(134deg);
     border-top: 2px solid var(--wp--preset--color--ppr-text);
     border-left: 2px solid var(--wp--preset--color--ppr-text);
@@ -751,16 +818,18 @@
 }
 
 @media screen and (min-width: 599px) {
+  .ppr-group-ellipse::before {
+    clip-path: ellipse(55% 50% at 50% 40%);
+  }
+}
+
+@media screen and (min-width: 900px) {
   .search-buttoon-on-mobile {
     display: none !important;
   }
 
-  .wp-block-navigation-item .social-media-mobile {
-    display: none !important;
-  }
-
-  .ppr-group-ellipse::before {
-    clip-path: ellipse(55% 50% at 50% 40%);
+  .wp-block-group .social-media-mobile {
+    display: block !important;
   }
 }
 
@@ -768,6 +837,30 @@
   display: block;
 }
 
-.wp-block-navigation-item .social-media-mobile {
-  display: block;
+.wp-block-group .social-media-mobile {
+  display: none;
+}
+
+footer a:hover {
+  color: var(--wp--preset--color--ppr-primary) !important;
+}
+
+.ppr-footer-grid-links a {
+  text-align: left !important;
+}
+
+.ppr-box-shadown {
+  box-shadow: inset 0px 0px 10px 1px #898989;
+}
+
+.ppr-container-non-justify p.wp-block-paragraph {
+  text-align: left !important;
+}
+
+.ppr-category-term-description a {
+  font-weight: bold;
+
+  &:hover {
+    color: var(--wp--preset--color--ppr-primary);
+  }
 }

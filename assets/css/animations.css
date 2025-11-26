@@ -1,0 +1,193 @@
+.ppr-hover img{
+    transition: scale 0.3s ease;
+}
+
+.ppr-hover:hover img{
+    scale: 1.1;
+}
+
+/* ======== BASE ======== */
+.animate-fade-in,
+.animate-fade-out,
+.animate-slide-in-left,
+.animate-slide-in-right,
+.animate-slide-in-top,
+.animate-slide-in-bottom,
+.animate-zoom-in,
+.animate-rotate-in,
+.animate-flip-in,
+.animate-bounce-in,
+.animate-scale-up,
+.animate-scale-down,
+.animate-blur-in,
+.animate-skew-in,
+.animate-grow-height,
+.animate-rotate-scale-in,
+.animate-swing-in {
+  opacity: 0;
+  transition: all 0.8s ease;
+  will-change: transform, opacity, filter;
+}
+
+.ppr-animation-container{
+  overflow: hidden !important;
+}
+
+.ppr-ad-place{
+  z-index: 2;
+  top: 140px;
+}
+
+/* ======== FADE ======== */
+.animate-fade-in {
+  transform: translateY(20px);
+}
+.animate-fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-fade-out {
+  opacity: 1;
+}
+.animate-fade-out.hide {
+  opacity: 0;
+}
+
+/* ======== SLIDE ======== */
+.animate-slide-in-left {
+  transform: translateX(-50px);
+}
+.animate-slide-in-left.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.animate-slide-in-right {
+  transform: translateX(50px);
+}
+.animate-slide-in-right.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.animate-slide-in-top {
+  transform: translateY(-50px);
+}
+.animate-slide-in-top.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-slide-in-bottom {
+  transform: translateY(50px);
+}
+.animate-slide-in-bottom.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ======== ZOOM ======== */
+.animate-zoom-in {
+  transform: scale(0.8);
+}
+.animate-zoom-in.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ======== ROTATE ======== */
+.animate-rotate-in {
+  transform: rotate(-15deg) scale(0.9);
+}
+.animate-rotate-in.show {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+/* ======== FLIP ======== */
+.animate-flip-in {
+  transform: rotateY(90deg);
+  transform-origin: left;
+}
+.animate-flip-in.show {
+  opacity: 1;
+  transform: rotateY(0);
+}
+
+/* ======== BOUNCE ======== */
+.animate-bounce-in {
+  transform: scale(0.5);
+  transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+              opacity 0.6s ease;
+}
+.animate-bounce-in.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ======== SCALE EXTRA ======== */
+.animate-scale-up {
+  transform: scale(0.5);
+}
+.animate-scale-up.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.animate-scale-down {
+  transform: scale(1.5);
+}
+.animate-scale-down.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ======== BLUR ======== */
+.animate-blur-in {
+  filter: blur(10px);
+}
+.animate-blur-in.show {
+  opacity: 1;
+  filter: blur(0);
+  transition: opacity 0.8s ease, filter 0.8s ease;
+}
+
+/* ======== SKEW ======== */
+.animate-skew-in {
+  transform: skewX(20deg);
+}
+.animate-skew-in.show {
+  opacity: 1;
+  transform: skewX(0);
+}
+
+/* ======== GROW HEIGHT ======== */
+.animate-grow-height {
+  transform: scaleY(0);
+  transform-origin: top;
+}
+.animate-grow-height.show {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* ======== ROTATE + SCALE ======== */
+.animate-rotate-scale-in {
+  transform: rotate(-180deg) scale(0.5);
+}
+.animate-rotate-scale-in.show {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+/* ======== SWING ======== */
+.animate-swing-in {
+  transform: rotate(10deg);
+  transform-origin: top center;
+}
+.animate-swing-in.show {
+  opacity: 1;
+  transform: rotate(0);
+  transition: transform 0.8s ease-out, opacity 0.8s ease-out;
+}
