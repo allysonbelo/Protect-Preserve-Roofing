@@ -672,6 +672,14 @@ div#pprform{
 
 .rank-math-list-item.open .rank-math-answer {
   max-height: 500px;
+
+  & a{
+    color: var(--wp--preset--color--ppr-primary) !important;
+
+    &:hover {
+      color: var(--wp--preset--color--ppr-secondary) !important;
+    }
+  }
 }
 
 .ppr-lets-talk-container-p a:hover {
