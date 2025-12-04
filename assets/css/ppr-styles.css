@@ -1,8 +1,8 @@
-html{
+html {
   scroll-behavior: smooth;
 }
 
-div#pprform{
+div#pprform {
   scroll-margin-top: 50px !important;
 }
 
@@ -52,11 +52,15 @@ div#pprform{
   text-align: left !important;
 }
 
-.ppr-form-button-landing-page{
+.ppr-form-button-landing-page {
   background-color: red;
 }
 
 @media screen and (max-width: 590px) {
+
+  .align-left-mobile {
+    text-align: left !important;
+  }
 
   .ppr-reviwes-cards-card {
     padding: 0 30px !important;
@@ -281,7 +285,7 @@ div#pprform{
   }
 }
 
-.ppr-landing-page-review{
+.ppr-landing-page-review {
   box-shadow: inset 0px 0px 10px 1px #898989;
 }
 
@@ -673,7 +677,7 @@ div#pprform{
 .rank-math-list-item.open .rank-math-answer {
   max-height: 500px;
 
-  & a{
+  & a {
     color: var(--wp--preset--color--ppr-primary) !important;
 
     &:hover {
