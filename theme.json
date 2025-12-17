@@ -195,8 +195,7 @@
             "fontFamily": "var(--wp--preset--font-family--montserrat)",
             "lineHeight": "1.5",
             "fontSize": "1rem",
-            "fontWeight": "500",
-            "textAlign": "justify"
+            "fontWeight": "500"
         },
         "elements": {
             "h1": {
