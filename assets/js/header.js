@@ -103,3 +103,60 @@ document.addEventListener("scroll", () => {
   });
 });
 // remove os cards fixos ao chear no fundo da páina
+
+// Adiciona conteúdo customizado ao modal do menu no header
+document.addEventListener("DOMContentLoaded", function() {
+    // 1. Seleciona o container de conteúdo dentro do modal
+    const targetContainer = document.getElementById("modal-1-content");
+
+    // Previne erros caso o menu não exista na página
+    if (!targetContainer) return;
+
+    // 2. O seu HTML para inserção
+    // NOTA: Adicionei uma div wrapper 'custom-menu-footer' para facilitar o espaçamento
+    // NOTA IMPORTANTE: Ajustei os caminhos das imagens (src) para começarem com "/"
+    // Isso evita erros 404 quando o usuário estiver em subpáginas.
+    const customContent = `
+    <div class="custom-menu-footer" style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+        <div class="wp-block-group is-content-justification-right is-nowrap is-layout-flex wp-container-core-group-is-layout-6c1bb23e wp-block-group-is-layout-flex">
+            <div class="wp-block-columns is-not-stacked-on-mobile is-layout-flex wp-container-core-columns-is-layout-658170e2 wp-block-columns-is-layout-flex">
+                <div class="wp-block-column is-vertically-aligned-center is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:30px">
+                    <figure class="wp-block-image size-full is-resized" style="margin-top:0;margin-bottom:0">
+                        <a href="https://wa.me/18337776634" target="_blank" rel=" noreferrer noopener">
+                            <img decoding="async" src="/wp-content/themes/ppr-fse-theme/assets/img/whatsapp.png" alt="whatsapp icon" class="wp-image-8621" style="width:auto;height:30px">
+                        </a>
+                    </figure>
+                </div>
+                <div class="wp-block-column is-vertically-aligned-center is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:30px">
+                    <figure class="wp-block-image size-full is-resized">
+                        <a href="sms:8337776634">
+                            <img decoding="async" src="/wp-content/themes/ppr-fse-theme/assets/img/sms.png" alt="sms icon" class="wp-image-8620" style="width:auto;height:30px">
+                        </a>
+                    </figure>
+                </div>
+            </div>
+
+            <div class="wp-block-columns is-not-stacked-on-mobile is-layout-flex wp-container-core-columns-is-layout-658170e2 wp-block-columns-is-layout-flex">
+                <div class="wp-block-column is-vertically-aligned-center is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:200px">
+                    <div class="wp-block-group has-ppr-white-color has-text-color has-link-color wp-elements-3d689bdc1918f1bc1c9926f33945708a is-horizontal is-content-justification-space-between is-layout-flex wp-container-core-group-is-layout-553e579b wp-block-group-is-layout-flex">
+                        <div class="wp-block-group ppr-header-phone-border is-layout-constrained wp-container-core-group-is-layout-486bf6fb wp-block-group-is-layout-constrained" style="border-radius:6px;padding-right:0px">
+                            <figure class="wp-block-image size-full is-resized has-custom-border ppr-header-phone-border" style="margin-right:0px">
+                                <a href="tel:8337776634">
+                                    <img decoding="async" src="/wp-content/themes/ppr-fse-theme/assets/img/call-header.png" alt="''" class="wp-image-8551" style="border-radius:6px;width:auto;height:30px">
+                                </a>
+                            </figure>
+                        </div>
+                        <div class="wp-block-group ppr-header-phone-number has-border-color is-layout-constrained wp-container-core-group-is-layout-18b26d30 wp-block-group-is-layout-constrained" style="border-color:#FFFFFF;border-width:1px;border-radius:10px;padding-top:var(--wp--preset--spacing--20);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--20);padding-left:var(--wp--preset--spacing--50)">
+                            <p class="wp-block-paragraph"><a href="tel:8337776634">(833) 777-6634</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    `;
+
+    // 3. Injeta o HTML logo antes do fechamento da div de conteúdo (após o <ul>)
+    targetContainer.insertAdjacentHTML('afterend', customContent);
+});
+// Adiciona conteúdo customizado ao modal do menu no header
