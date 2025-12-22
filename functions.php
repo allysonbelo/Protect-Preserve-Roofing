@@ -23,14 +23,14 @@ if (!function_exists('abc_styles')) :
     function abc_styles()
     {
         // Estilos principais
-        wp_enqueue_style("ppr-styles", get_stylesheet_directory_uri() . '/assets/css/ppr-styles.css', array(), wp_get_theme()->get('Version'));
+        // wp_enqueue_style("ppr-styles", get_stylesheet_directory_uri() . '/assets/css/ppr-styles.css', array(), wp_get_theme()->get('Version'));
         // wp_enqueue_style("ppr-calc-style", get_stylesheet_directory_uri() . '/assets/css/calculator-form.css', array(), wp_get_theme()->get('Version'));
         // wp_enqueue_style("ppr-wp-forms", get_stylesheet_directory_uri() . '/assets/css/ppr-wp-forms.css', array(), wp_get_theme()->get('Version'));
         // wp_enqueue_style("ppr-animations", get_stylesheet_directory_uri() . '/assets/css/animations.css', array(), wp_get_theme()->get('Version'));
         // wp_enqueue_style("ppr-faq", get_stylesheet_directory_uri() . '/assets/css/faq.css', array(), wp_get_theme()->get('Version'));
 
         // minified
-        // wp_enqueue_style("ppr-styles", get_stylesheet_directory_uri() . '/assets/css/ppr-styles.min.css', array(), wp_get_theme()->get('Version'));
+        wp_enqueue_style("ppr-styles", get_stylesheet_directory_uri() . '/assets/css/ppr-styles.min.css', array(), wp_get_theme()->get('Version'));
         wp_enqueue_style("ppr-calc-style", get_stylesheet_directory_uri() . '/assets/css/calculator-form.min.css', array(), wp_get_theme()->get('Version'));
         wp_enqueue_style("ppr-wp-forms", get_stylesheet_directory_uri() . '/assets/css/ppr-wp-forms.min.css', array(), wp_get_theme()->get('Version'));
         wp_enqueue_style("ppr-animations", get_stylesheet_directory_uri() . '/assets/css/animations.min.css', array(), wp_get_theme()->get('Version'));
@@ -95,9 +95,17 @@ if (!function_exists('ppr_scripts')) :
             true
         );
 
-                wp_enqueue_script(
+        wp_enqueue_script(
             'cards-review',
             get_template_directory_uri() . '/assets/js/cards-review.js',
+            array(),
+            wp_get_theme()->get('Version'),
+            true
+        );
+
+        wp_enqueue_script(
+            'hide-elements-mobile',
+            get_template_directory_uri() . '/assets/js/hide-elements-mobile.js',
             array(),
             wp_get_theme()->get('Version'),
             true
@@ -168,25 +176,38 @@ function unset_url_field($fields)
     return $fields;
 }
 
-function gtm_head_code() {
-    ?>
+function gtm_head_code()
+{
+?>
     <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-NP533HXB');</script>
+    <script>
+        (function(w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({
+                'gtm.start': new Date().getTime(),
+                event: 'gtm.js'
+            });
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src =
+                'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-NP533HXB');
+    </script>
     <!-- End Google Tag Manager -->
-    <?php
+<?php
 }
 add_action('wp_head', 'gtm_head_code');
 
-function gtm_body_code() {
-    ?>
+function gtm_body_code()
+{
+?>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NP533HXB"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+            height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <?php
+<?php
 }
 add_action('wp_body_open', 'gtm_body_code');
