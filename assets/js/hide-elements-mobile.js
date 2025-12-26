@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'limit-items__toggle';
-    button.textContent = 'Ver mais';
+    button.textContent = 'Show More';
 
     container.after(button);
 
