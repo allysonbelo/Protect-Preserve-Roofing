@@ -1037,4 +1037,42 @@ footer a:hover {
     margin: 30px auto;
     cursor: pointer;
   }
+
+  .ppr-min-height-roof-repair {
+    min-height: 430px !important;
+  }
+
+  .ppr-hover-button {
+    width: 100% !important;
+  }
+
+  .ppr-hover-button a {
+    padding-left: 20px !important;
+    padding-right: 20px !important
+  }
+}
+
+.ppr-hover-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.ppr-to-top {
+  position: fixed;
+  bottom: 90px;
+  right: 40px;
+}
+
+.ppr-hover-button a {
+  border: 1px solid rgba(255, 0, 0, 0) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  &:hover {
+    border: 1px solid var(--wp--preset--color--ppr-primary) !important;
+  }
 }
