@@ -23,14 +23,14 @@ if (!function_exists('abc_styles')) :
     function abc_styles()
     {
         // Estilos principais
-        wp_enqueue_style("ppr-styles", get_stylesheet_directory_uri() . '/assets/css/ppr-styles.css', array(), wp_get_theme()->get('Version'));
+        // wp_enqueue_style("ppr-styles", get_stylesheet_directory_uri() . '/assets/css/ppr-styles.css', array(), wp_get_theme()->get('Version'));
         // wp_enqueue_style("ppr-calc-style", get_stylesheet_directory_uri() . '/assets/css/calculator-form.css', array(), wp_get_theme()->get('Version'));
         // wp_enqueue_style("ppr-wp-forms", get_stylesheet_directory_uri() . '/assets/css/ppr-wp-forms.css', array(), wp_get_theme()->get('Version'));
         // wp_enqueue_style("ppr-animations", get_stylesheet_directory_uri() . '/assets/css/animations.css', array(), wp_get_theme()->get('Version'));
         // wp_enqueue_style("ppr-faq", get_stylesheet_directory_uri() . '/assets/css/faq.css', array(), wp_get_theme()->get('Version'));
 
         // minified
-        // wp_enqueue_style("ppr-styles", get_stylesheet_directory_uri() . '/assets/css/ppr-styles.min.css', array(), wp_get_theme()->get('Version'));
+        wp_enqueue_style("ppr-styles", get_stylesheet_directory_uri() . '/assets/css/ppr-styles.min.css', array(), wp_get_theme()->get('Version'));
         wp_enqueue_style("ppr-calc-style", get_stylesheet_directory_uri() . '/assets/css/calculator-form.min.css', array(), wp_get_theme()->get('Version'));
         wp_enqueue_style("ppr-wp-forms", get_stylesheet_directory_uri() . '/assets/css/ppr-wp-forms.min.css', array(), wp_get_theme()->get('Version'));
         wp_enqueue_style("ppr-animations", get_stylesheet_directory_uri() . '/assets/css/animations.min.css', array(), wp_get_theme()->get('Version'));
@@ -106,6 +106,14 @@ if (!function_exists('ppr_scripts')) :
         wp_enqueue_script(
             'hide-elements-mobile',
             get_template_directory_uri() . '/assets/js/hide-elements-mobile.js',
+            array(),
+            wp_get_theme()->get('Version'),
+            true
+        );
+
+        wp_enqueue_script(
+            'remove-script-financeing',
+            get_template_directory_uri() . '/assets/js/remove-script-out-of-us.js',
             array(),
             wp_get_theme()->get('Version'),
             true
