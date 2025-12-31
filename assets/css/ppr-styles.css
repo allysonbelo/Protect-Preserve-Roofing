@@ -171,6 +171,10 @@ div#pprform {
   text-align: left !important;
 }
 
+.ppr-text-aligns-justify{
+  text-align: justify !important;
+}
+
 @media screen and (max-width: 590px) {
 
   .align-left-mobile {
