@@ -73,11 +73,12 @@
 .rank-math-question {
     position: relative;
     cursor: pointer;
-    background: linear-gradient(to bottom, #cdcdcd, #fffcfc);
+    background-color: #F9F9F9;
+    border-left: 3px solid var(--wp--preset--color--ppr-primary);
     padding: 7px 40px 7px 20px;
-    font-size: clamp(1rem, 1.9vw, 1.4rem);
-    color: #324252;
-    font-weight: 800;
+    font-size: clamp(0.8rem, 1.9vw, 1.1rem);
+    color: var(--wp--preset--color--ppr-secondary);
+    font-weight: 400;
     margin-bottom: 0px;
 }
 
@@ -108,5 +109,43 @@
     overflow: hidden;
     transition: max-height 0.5s ease-out;
     color: var(--wp--preset--color--ppr-text);
-    padding: 0px 10px;
+    padding: 0px 10px 0px 30px;
+    font-weight: 400;
+    font-size: clamp(0.8rem, 1.9vw, 1rem);
+}
+
+.limit-items-faq>*:nth-child(n + 5) {
+    display: none;
+}
+
+.limit-items-faq.is-open>* {
+    display: block;
+}
+
+.limit-items-faq__toggle {
+    all: unset;
+    width: 50%;
+    background-color: var(--wp--preset--color--ppr-primary);
+    color: var(--wp--preset--color--ppr-white);
+    border-radius: 50px !important;
+    justify-self: self-end;
+    padding: 10px 50px !important;
+    max-width: 140px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px auto;
+    cursor: pointer;
+}
+
+.ppr-faq-title {
+    color: var(--wp--preset--color--ppr-white) !important;
+}
+
+.ppr-faq-cover {
+    min-height: 815px !important;
+
+    & img {
+        object-position: 94% 99% !important;
+    }
 }

@@ -1,10 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.limit-items').forEach(container => {
+  initLimitItems('.limit-items', 'limit-items__toggle');
+  initLimitItems('.limit-items-faq', 'limit-items-faq__toggle');
+});
+
+function initLimitItems(containerSelector, buttonClass) {
+  document.querySelectorAll(containerSelector).forEach(container => {
     if (container.children.length <= 4) return;
 
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'limit-items__toggle';
+    button.className = buttonClass;
     button.textContent = 'Show More';
 
     container.after(button);
@@ -14,4 +19,4 @@ document.addEventListener('DOMContentLoaded', () => {
       button.remove();
     });
   });
-});
+}
