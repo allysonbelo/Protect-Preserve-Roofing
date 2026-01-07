@@ -41,3 +41,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+// adiciona a classe limit-items-faq para limitar itens em FAQ do Rank Math
+document.addEventListener("DOMContentLoaded", () => {
+  document
+    .querySelectorAll(".rank-math-list")
+    .forEach(el => el.classList.add("limit-items-faq"));
+});

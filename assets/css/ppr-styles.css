@@ -119,6 +119,16 @@ div#pprform {
   }
 }
 
+@media screen and (max-width: 1166px) {
+  .ppr-height-title {
+    min-height: 50px !important;
+  }
+
+  .ppr-height-text{
+    min-height: 100px !important;
+  }
+}
+
 .custom-menu-footer {
   display: none;
 }
@@ -171,7 +181,7 @@ div#pprform {
   text-align: left !important;
 }
 
-.ppr-text-aligns-justify{
+.ppr-text-aligns-justify {
   text-align: justify !important;
 }
 
@@ -182,7 +192,7 @@ div#pprform {
   }
 
   .ppr-reviwes-cards-card {
-    padding: 0 30px !important;
+    padding: 0 20px !important;
   }
 
   .ppr-next-btn {
@@ -321,54 +331,6 @@ div#pprform {
 
   .ppr-cover-image {
     margin-left: 0px !important;
-  }
-
-  .ppr-reviews-title {
-    color: var(--wp--preset--color--ppr-secondary) !important;
-    text-align: center;
-    padding: 0px !important;
-  }
-
-  .ppr-container-cards {
-    position: absolute;
-    left: 50%;
-    right: auto !important;
-    transform: translate(-50%, 0px);
-    max-width: 400px;
-    display: flex !important;
-    overflow: hidden;
-    padding-left: 55px !important;
-  }
-
-  .ppr-container-cards.landing-page {
-    left: 50%;
-    right: auto !important;
-    max-width: 400px;
-    display: flex !important;
-    overflow: hidden;
-    padding-left: 55px !important;
-    position: relative;
-  }
-
-  .ppr-review-section {
-    border-radius: 0px 0px 50px 50px;
-    padding: 0px !important;
-  }
-
-  .ppr-faq-title {
-    color: var(--wp--preset--color--ppr-white) !important;
-  }
-
-  .ppr-faq-cover {
-    min-height: 815px !important;
-
-    & img {
-      object-position: 94% 99% !important;
-    }
-  }
-
-  .ppr-cover-image-faq {
-    max-width: 200px !important;
   }
 
   .ppr-title-wrapper {
@@ -834,10 +796,6 @@ div#pprform {
   z-index: 2 !important;
 }
 
-.ppr-faq-image {
-  position: relative;
-}
-
 .ppr-home-banner-card {
   transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
 
@@ -927,7 +885,6 @@ div#pprform {
   }
 }
 
-
 .ppr-prev-btn {
   left: -81px;
 
@@ -937,7 +894,7 @@ div#pprform {
     height: 10px;
     position: absolute;
     top: 42%;
-    left: 20px;
+    left: 24px;
     transform: translate(0px, -50%) rotate(316deg);
     border-top: 2px solid var(--wp--preset--color--ppr-text);
     border-left: 2px solid var(--wp--preset--color--ppr-text);
@@ -1022,6 +979,10 @@ footer a:hover {
     display: none;
   }
 
+  .ppr-radius-mobile{
+    border-radius: 10px !important;
+  }
+
   .limit-items.is-open>* {
     display: block;
   }
@@ -1034,6 +995,7 @@ footer a:hover {
     border-radius: 50px !important;
     justify-self: self-end;
     padding: 10px 50px !important;
+    margin: auto !important;
     max-width: 140px !important;
     display: flex;
     align-items: center;
@@ -1078,5 +1040,75 @@ footer a:hover {
 
   &:hover {
     border: 1px solid var(--wp--preset--color--ppr-primary) !important;
+  }
+}
+
+
+/* teste */
+
+/* ===== SAÍDA ===== */
+.card-exit-left {
+  animation: exitLeft 0.4s ease forwards;
+}
+
+.card-exit-right {
+  animation: exitRight 0.4s ease forwards;
+}
+
+/* ===== ENTRADA ===== */
+.card-enter-right {
+  animation: enterRight 0.5s ease forwards;
+}
+
+.card-enter-left {
+  animation: enterLeft 0.5s ease forwards;
+}
+
+/* ===== KEYFRAMES ===== */
+@keyframes exitLeft {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(-40px);
+    opacity: 0;
+  }
+}
+
+@keyframes exitRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+
+@keyframes enterRight {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes enterLeft {
+  from {
+    transform: translateX(-40px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
   }
 }
