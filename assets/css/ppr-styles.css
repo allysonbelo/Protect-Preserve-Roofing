@@ -1000,7 +1000,7 @@ footer a:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 30px auto;
+    margin: 30px auto !important;
     cursor: pointer;
   }
 
@@ -1110,5 +1110,24 @@ footer a:hover {
   to {
     transform: translateX(0);
     opacity: 1;
+  }
+}
+
+/* teste */
+
+@media (max-width: 768px) {
+  .mobile-read-more {
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .mobile-read-more.is-collapsed {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+  }
+
+  .mobile-read-more.is-expanded {
+    -webkit-line-clamp: unset;
   }
 }

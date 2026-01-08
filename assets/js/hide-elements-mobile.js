@@ -10,7 +10,7 @@ function initLimitItems(containerSelector, buttonClass) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = buttonClass;
-    button.textContent = 'Show More';
+    button.textContent = 'Show More Questions';
 
     container.after(button);
 
@@ -20,3 +20,89 @@ function initLimitItems(containerSelector, buttonClass) {
     });
   });
 }
+
+//função exibir texto mobile
+document.addEventListener('DOMContentLoaded', () => {
+  const MOBILE_MAX = 768;
+
+  const initReadMore = () => {
+    if (window.innerWidth > MOBILE_MAX) return;
+
+    const blocks = document.querySelectorAll('.mobile-read-more');
+
+    blocks.forEach(block => {
+      if (block.dataset.readMoreInit) return;
+      block.dataset.readMoreInit = 'true';
+
+      block.classList.add('is-collapsed');
+
+      const button = document.createElement('button');
+      // button.className = 'mobile-read-more__button';
+      button.className = 'limit-items__toggle';
+      button.textContent = 'Show more';
+
+      const getExpandedHeight = () => {
+        block.classList.remove('is-collapsed');
+        block.classList.add('is-expanded');
+        const height = block.scrollHeight;
+        block.classList.remove('is-expanded');
+        block.classList.add('is-collapsed');
+        return height;
+      };
+
+      const collapsedHeight = block.clientHeight;
+      const expandedHeight = getExpandedHeight();
+
+      block.style.maxHeight = collapsedHeight + 'px';
+
+      button.addEventListener('click', () => {
+        const isOpening = block.classList.contains('is-collapsed');
+
+        if (isOpening) {
+          block.classList.remove('is-collapsed');
+          block.classList.add('is-expanded');
+          block.style.maxHeight = expandedHeight + 'px';
+          button.textContent = 'Show less';
+        } else {
+          block.style.maxHeight = collapsedHeight + 'px';
+          button.textContent = 'Show more';
+
+          block.addEventListener(
+            'transitionend',
+            () => {
+              block.classList.remove('is-expanded');
+              block.classList.add('is-collapsed');
+            },
+            { once: true }
+          );
+        }
+      });
+
+      block.after(button);
+    });
+  };
+
+  const destroyReadMore = () => {
+    document.querySelectorAll('.mobile-read-more').forEach(block => {
+      const button = block.nextElementSibling;
+      if (button?.classList.contains('mobile-read-more__button')) {
+        button.remove();
+      }
+
+      block.style.maxHeight = '';
+      block.classList.remove('is-collapsed', 'is-expanded');
+      delete block.dataset.readMoreInit;
+    });
+  };
+
+  const handleResize = () => {
+    if (window.innerWidth <= MOBILE_MAX) {
+      initReadMore();
+    } else {
+      destroyReadMore();
+    }
+  };
+
+  handleResize();
+  window.addEventListener('resize', handleResize);
+});
