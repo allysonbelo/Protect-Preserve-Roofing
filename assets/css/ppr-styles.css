@@ -523,6 +523,14 @@ div#pprform {
     }
   }
 
+  .ppr-template-cover{
+        min-height: 400px !important;
+
+        & img{
+          height: 400px !important;
+        }
+  }
+
   .ppr-template-shingler-column {
 
     & .wp-block-cover {
