@@ -219,3 +219,23 @@ function gtm_body_code()
 <?php
 }
 add_action('wp_body_open', 'gtm_body_code');
+
+function theme_google_maps_scripts() {
+
+    wp_enqueue_script(
+        'google-maps',
+        get_template_directory_uri() . '/assets/js/google-maps.js',
+        [],
+        wp_get_theme()->get('Version'),
+        true
+    );
+
+    wp_enqueue_script(
+        'google-maps-api',
+        'https://maps.googleapis.com/maps/api/js?key=API_KEY_HERE&callback=initMap',
+        [],
+        null,
+        true
+    );
+}
+add_action('wp_enqueue_scripts', 'theme_google_maps_scripts');
