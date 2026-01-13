@@ -27,12 +27,37 @@
         border: 1px solid #60656933 !important;
         border-radius: 5px !important;
 
+        & :selection {
+            outline: none !important;
+        }
 
         & span {
             color: var(--wp--preset--color--ppr-text);
         }
 
+        & li {
+            outline: none !important;
+            box-shadow: 0 0 0 2px var(--wp--preset--color--ppr-primary) !important;
+        }
+
     }
+
+    .ppr-select-container {
+        outline: none !important;
+
+        & :focus {
+            outline: none !important;
+        }
+
+        & li {
+            outline: none !important;
+            box-shadow: 0 0 0 2px var(--wp--preset--color--ppr-primary) !important;
+        }
+    }
+}
+
+.select2-results__options li{
+    outline: none !important;
 }
 
 .ppr-form-gap {

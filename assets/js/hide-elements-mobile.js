@@ -1,16 +1,19 @@
 document.addEventListener('DOMContentLoaded', () => {
-  initLimitItems('.limit-items', 'limit-items__toggle');
-  initLimitItems('.limit-items-faq', 'limit-items-faq__toggle');
+  initLimitItems('.limit-items', 'limit-items__toggle', 'Show More');
+  initLimitItems('.limit-items-faq', 'limit-items-faq__toggle', 'Show More Questions');
 });
 
-function initLimitItems(containerSelector, buttonClass) {
+/**
+ * Limita itens e exibe botão "Show More"
+ */
+function initLimitItems(containerSelector, buttonClass, buttonText) {
   document.querySelectorAll(containerSelector).forEach(container => {
     if (container.children.length <= 4) return;
 
     const button = document.createElement('button');
     button.type = 'button';
     button.className = buttonClass;
-    button.textContent = 'Show More Questions';
+    button.textContent = buttonText;
 
     container.after(button);
 
@@ -21,7 +24,9 @@ function initLimitItems(containerSelector, buttonClass) {
   });
 }
 
-//função exibir texto mobile
+/**
+ * Função exibir texto no mobile
+ */
 document.addEventListener('DOMContentLoaded', () => {
   const MOBILE_MAX = 768;
 
@@ -37,9 +42,9 @@ document.addEventListener('DOMContentLoaded', () => {
       block.classList.add('is-collapsed');
 
       const button = document.createElement('button');
-      // button.className = 'mobile-read-more__button';
+      button.type = 'button';
       button.className = 'limit-items__toggle';
-      button.textContent = 'Show more';
+      button.textContent = 'Show More';
 
       const getExpandedHeight = () => {
         block.classList.remove('is-collapsed');
@@ -62,10 +67,10 @@ document.addEventListener('DOMContentLoaded', () => {
           block.classList.remove('is-collapsed');
           block.classList.add('is-expanded');
           block.style.maxHeight = expandedHeight + 'px';
-          button.textContent = 'Show less';
+          button.textContent = 'Show Less';
         } else {
           block.style.maxHeight = collapsedHeight + 'px';
-          button.textContent = 'Show more';
+          button.textContent = 'Show More';
 
           block.addEventListener(
             'transitionend',
@@ -85,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const destroyReadMore = () => {
     document.querySelectorAll('.mobile-read-more').forEach(block => {
       const button = block.nextElementSibling;
-      if (button?.classList.contains('mobile-read-more__button')) {
+      if (button?.classList.contains('limit-items__toggle')) {
         button.remove();
       }
 
