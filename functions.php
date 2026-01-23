@@ -25,14 +25,14 @@ if (!function_exists('abc_styles')) :
         // Estilos principais
         // wp_enqueue_style("ppr-styles", get_stylesheet_directory_uri() . '/assets/css/ppr-styles.css', array(), wp_get_theme()->get('Version'));
         // wp_enqueue_style("ppr-calc-style", get_stylesheet_directory_uri() . '/assets/css/calculator-form.css', array(), wp_get_theme()->get('Version'));
-        wp_enqueue_style("ppr-wp-forms", get_stylesheet_directory_uri() . '/assets/css/ppr-wp-forms.css', array(), wp_get_theme()->get('Version'));
+        // wp_enqueue_style("ppr-wp-forms", get_stylesheet_directory_uri() . '/assets/css/ppr-wp-forms.css', array(), wp_get_theme()->get('Version'));
         // wp_enqueue_style("ppr-animations", get_stylesheet_directory_uri() . '/assets/css/animations.css', array(), wp_get_theme()->get('Version'));
         // wp_enqueue_style("ppr-faq", get_stylesheet_directory_uri() . '/assets/css/faq.css', array(), wp_get_theme()->get('Version'));
 
         // minified
         wp_enqueue_style("ppr-styles", get_stylesheet_directory_uri() . '/assets/css/ppr-styles.min.css', array(), wp_get_theme()->get('Version'));
         wp_enqueue_style("ppr-calc-style", get_stylesheet_directory_uri() . '/assets/css/calculator-form.min.css', array(), wp_get_theme()->get('Version'));
-        // wp_enqueue_style("ppr-wp-forms", get_stylesheet_directory_uri() . '/assets/css/ppr-wp-forms.min.css', array(), wp_get_theme()->get('Version'));
+        wp_enqueue_style("ppr-wp-forms", get_stylesheet_directory_uri() . '/assets/css/ppr-wp-forms.min.css', array(), wp_get_theme()->get('Version'));
         wp_enqueue_style("ppr-animations", get_stylesheet_directory_uri() . '/assets/css/animations.min.css', array(), wp_get_theme()->get('Version'));
         wp_enqueue_style("ppr-faq", get_stylesheet_directory_uri() . '/assets/css/faq.min.css', array(), wp_get_theme()->get('Version'));
     }
