@@ -83,6 +83,11 @@ div#pprform {
 }
 
 @media screen and (max-width: 800px) {
+  .height-auto-mobile {
+    min-height: auto !important;
+    padding-bottom: 10px !important;
+  }
+
   .ppr-header-columns {
     grid-template-areas:
       "logo social"
@@ -523,12 +528,12 @@ div#pprform {
     }
   }
 
-  .ppr-template-cover{
-        min-height: 400px !important;
+  .ppr-template-cover {
+    min-height: 400px !important;
 
-        & img{
-          height: 400px !important;
-        }
+    & img {
+      height: 400px !important;
+    }
   }
 
   .ppr-template-shingler-column {
@@ -1066,9 +1071,6 @@ footer a:hover {
     border: 1px solid var(--wp--preset--color--ppr-primary) !important;
   }
 }
-
-
-/* teste */
 
 /* ===== SAÍDA ===== */
 .card-exit-left {
