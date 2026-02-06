@@ -935,6 +935,18 @@ div#pprform {
   }
 }
 
+.ppr-cover-opacity {
+
+
+  & span {
+    z-index: 8;
+  }
+
+  & .ppr-cover-group-wrapper{
+    z-index: 9;
+  }
+}
+
 @media screen and (min-width: 599px) {
   .ppr-group-ellipse::before {
     clip-path: ellipse(55% 50% at 50% 40%);
